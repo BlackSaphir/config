@@ -512,13 +512,14 @@ EOF
     step 'Check'
     load_brew >/dev/null 2>&1
     export PATH="$HOME/.local/bin:$PATH"
-    local tools=(zsh git gh git-lfs gitleaks starship eza lsd bat fd rg mise zoxide yazi lazygit htop aws agent-browser herdr tailscale) t
+    local tools=(zsh git gh git-lfs gitleaks starship eza lsd bat fd rg mise zoxide yazi lazygit htop k3d kubectl aws agent-browser herdr tailscale) t
     [ "$docker" = 1 ] && tools+=(docker)
     for t in "${tools[@]}"; do
         # Command name -> Brewfile name, where they differ.
         local name="$t"
         [ "$t" = rg ] && name=ripgrep
         [ "$t" = aws ] && name=awscli
+        [ "$t" = kubectl ] && name=kubernetes-cli
         if skipped "$name"; then skip "$t (CONFIG_SKIP)"
         elif have "$t"; then ok "$t"
         else fail "$t not found on PATH"; fi

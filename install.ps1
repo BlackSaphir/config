@@ -81,6 +81,24 @@ function Install-Config {
         else { $obj | Add-Member -NotePropertyName $name -NotePropertyValue $value }
     }
 
+    # Copies every value from $source into $target. Nested objects are merged,
+    # everything else (values, arrays) replaced. Keys only in $target stay.
+    # Returns $true if $target changed.
+    function Merge-JsonObject($target, $source) {
+        $changed = $false
+        foreach ($p in $source.PSObject.Properties) {
+            $cur = $target.PSObject.Properties[$p.Name]
+            if ($cur -and $cur.Value -is [Management.Automation.PSCustomObject] -and $p.Value -is [Management.Automation.PSCustomObject]) {
+                if (Merge-JsonObject $cur.Value $p.Value) { $changed = $true }
+            } else {
+                $old = if ($cur) { ConvertTo-Json -InputObject $cur.Value -Depth 32 -Compress } else { $null }
+                $new = ConvertTo-Json -InputObject $p.Value -Depth 32 -Compress
+                if ($old -ne $new) { Set-JsonProperty $target $p.Name $p.Value; $changed = $true }
+            }
+        }
+        return $changed
+    }
+
     function Get-RepoFile($relPath, $dest) {
         if ($LocalRepo) {
             Copy-Item (Join-Path $LocalRepo $relPath) $dest -Force
@@ -303,7 +321,10 @@ function Install-Config {
         'JesseDuffield.lazygit',
         'Amazon.AWSCLI',
         'Bitwarden.Bitwarden',
-        'okibcn.nano'
+        'okibcn.nano',
+        'k3d.k3d',
+        'Kubernetes.kubectl',
+        'Flow-Launcher.Flow-Launcher'
     )
     foreach ($p in $packages) { Install-WingetPackage $p }
 
@@ -486,6 +507,42 @@ function Install-Config {
         }
     }
 
+    # Flow Launcher rewrites its whole Settings.json and adds keys of its own,
+    # so the repo's values are merged into it instead of replacing the file.
+    # Flow Launcher must not run meanwhile: it saves its settings when it exits.
+    Write-Step 'Flow Launcher settings'
+    if (Test-Skipped 'Flow-Launcher.Flow-Launcher') {
+        Write-Skip 'not selected (CONFIG_SKIP)'
+    } else {
+        try {
+            $flowSettings = Join-Path $env:APPDATA 'FlowLauncher\Settings\Settings.json'
+            $tmpFile = Join-Path $env:TEMP "flowlauncher-settings-$Stamp.json"
+            Get-RepoFile 'flowlauncher\Settings.json' $tmpFile
+            $wanted = Get-Content $tmpFile -Raw | ConvertFrom-Json
+            Remove-Item $tmpFile -Force
+
+            $current = if (Test-Path $flowSettings) { Read-JsonWithComments $flowSettings } else { [pscustomobject]@{} }
+            if ($null -eq $current) { throw "could not read $flowSettings" }
+            if (Merge-JsonObject $current $wanted) {
+                $flow = Get-Process -Name 'Flow.Launcher' -ErrorAction SilentlyContinue
+                $flowExe = Join-Path $env:LOCALAPPDATA 'FlowLauncher\Flow.Launcher.exe'
+                if ($flow) {
+                    if (-not (Test-Path $flowExe)) { $flowExe = ($flow | Select-Object -First 1).Path }
+                    $flow | Stop-Process -Force
+                    $flow | Wait-Process -Timeout 10 -ErrorAction SilentlyContinue
+                }
+                $bak = Backup-File $flowSettings
+                Write-Json $flowSettings $current
+                if ($bak) { Write-Ok "$flowSettings (backup: $bak)" } else { Write-Ok $flowSettings }
+                if ($flow -and $flowExe -and (Test-Path $flowExe)) { Start-Process $flowExe }
+            } else {
+                Write-Skip "$flowSettings (up to date)"
+            }
+        } catch {
+            Write-Fail "Flow Launcher settings: $($_.Exception.Message)"
+        }
+    }
+
     # ---------------------------------------------------------------- 10. PowerShell 7 modules + profile
 
     Write-Step 'PowerShell 7 modules and profile'
@@ -615,6 +672,7 @@ if (Test-Cmd bat) {
         'lsd' = 'lsd-rs.lsd'; 'bat' = 'sharkdp.bat'; 'fzf' = 'junegunn.fzf'; 'mise' = 'jdx.mise'
         'zoxide' = 'ajeetdsouza.zoxide'; 'yazi' = 'sxyazi.yazi'; 'fd' = 'sharkdp.fd'
         'rg' = 'BurntSushi.ripgrep.MSVC'; 'lazygit' = 'JesseDuffield.lazygit'; 'aws' = 'Amazon.AWSCLI'; 'nano' = 'okibcn.nano'
+        'k3d' = 'k3d.k3d'; 'kubectl' = 'Kubernetes.kubectl'
         'agent-browser' = 'agent-browser'; 'claude' = 'claude'
     }
     foreach ($t in $tools.Keys) {

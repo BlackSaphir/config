@@ -201,7 +201,8 @@ irm https://raw.githubusercontent.com/BlackSaphir/config/main/install.ps1 | iex
 
 [`install.ps1`](install.ps1) does steps 1–5 below: installs all tools, the font
 and the PowerShell modules, sets up Windows Terminal, copies the Starship and
-yazi configs and writes the PowerShell profile. It asks whether to install
+yazi configs, applies the Flow Launcher settings and writes the PowerShell
+profile. It asks whether to install
 Docker Desktop. It skips what's already done, so you can run it again, and
 backs up every file it changes (`*.bak-<timestamp>`).
 
@@ -241,8 +242,8 @@ Without this, zip-based tools fail on some PCs
 #### 3. Install the tools
 
 ```powershell
-winget install Git.Git GitHub.cli OpenJS.NodeJS.LTS Gitleaks.Gitleaks Starship.Starship Tailscale.Tailscale Docker.DockerDesktop Amazon.AWSCLI Bitwarden.Bitwarden
-winget install eza-community.eza lsd-rs.lsd sharkdp.bat junegunn.fzf jdx.mise ajeetdsouza.zoxide sxyazi.yazi sharkdp.fd BurntSushi.ripgrep.MSVC JesseDuffield.lazygit okibcn.nano
+winget install Git.Git GitHub.cli OpenJS.NodeJS.LTS Gitleaks.Gitleaks Starship.Starship Tailscale.Tailscale Docker.DockerDesktop Amazon.AWSCLI Bitwarden.Bitwarden Flow-Launcher.Flow-Launcher
+winget install eza-community.eza lsd-rs.lsd sharkdp.bat junegunn.fzf jdx.mise ajeetdsouza.zoxide sxyazi.yazi sharkdp.fd BurntSushi.ripgrep.MSVC JesseDuffield.lazygit okibcn.nano k3d.k3d Kubernetes.kubectl
 
 [Environment]::SetEnvironmentVariable("YAZI_FILE_ONE", "C:\Program Files\Git\usr\bin\file.exe", "User")
 ```
@@ -265,6 +266,18 @@ New-Item -ItemType Directory -Force "$env:USERPROFILE\.config", "$env:APPDATA\ya
 Copy-Item .\starship\starship.toml "$env:USERPROFILE\.config\starship.toml"
 Copy-Item .\yazi\theme.toml "$env:APPDATA\yazi\config\theme.toml"
 ```
+
+Apply the Flow Launcher settings: quit Flow Launcher first (right-click the tray
+icon → **Exit**), because it saves its own settings when it exits.
+
+```powershell
+New-Item -ItemType Directory -Force "$env:APPDATA\FlowLauncher\Settings" | Out-Null
+Copy-Item .\flowlauncher\Settings.json "$env:APPDATA\FlowLauncher\Settings\Settings.json"
+```
+
+The settings open Flow Launcher with the **left Windows key** instead of the
+Start menu, use the dark *Circle System* theme and start it with Windows.
+`install.ps1` merges them into existing settings; copying by hand replaces them.
 
 #### 4. Nerd Font
 
@@ -369,7 +382,7 @@ irm https://raw.githubusercontent.com/BlackSaphir/config/main/install.ps1 | iex
 ```
 
 Names: a winget ID (`GitHub.cli`) or one part of it (`yazi`, `ripgrep`,
-`Tailscale`, `DockerDesktop`, `Bitwarden`), plus `agent-browser`, `claude` and `herdr`. Case
+`Tailscale`, `DockerDesktop`, `Bitwarden`, `Flow-Launcher`), plus `agent-browser`, `claude` and `herdr`. Case
 doesn't matter. The PowerShell profile only sets up what is installed. The
 variable lasts until you close the window, or remove it with
 `Remove-Item Env:CONFIG_SKIP`.
