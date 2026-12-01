@@ -19,7 +19,7 @@
 #     CONFIG_CLAUDE=0   skip Claude Code (for machines where it isn't allowed)
 #     CONFIG_SKIP="yazi herdr"
 #                       don't install these programs: names from the Brewfile,
-#                       plus bitwarden, claude, docker and tailscale
+#                       plus bitwarden, claude, docker, rpi (the Claude skills) and tailscale
 #     CONFIG_DIR=...    where to clone the repo (default: ~/config)
 
 # Everything is inside main(), so a partly downloaded script never runs.
@@ -270,6 +270,27 @@ main() {
     else
         warn 'Claude Code could not be installed. The rest of the setup does not need it.'
         notes+=('Claude Code: try again with `curl -fsSL https://claude.ai/install.sh | bash`, or skip it with CONFIG_CLAUDE=0.')
+    fi
+
+    # Claude Code skills (research, plan, implement), with the skills CLI.
+    # npx comes with node, a dependency of agent-browser in the Brewfile.
+    step 'Claude Code skills (rpi-research, rpi-plan, rpi-implement)'
+    local rpi_skills=(rpi-research rpi-plan rpi-implement) s rpi_missing=0
+    local rpi_repo=maibornwolff/acf-research-plan-implement-skills
+    local rpi_cmd="npx skills add $rpi_repo -g -a claude-code -s '*' -y"
+    for s in "${rpi_skills[@]}"; do [ -e "$HOME/.claude/skills/$s" ] || rpi_missing=1; done
+    if [ "$claude" = 0 ] || skipped rpi; then
+        skip 'not selected (CONFIG_SKIP / CONFIG_CLAUDE=0)'
+    elif [ "$rpi_missing" = 0 ]; then
+        skip 'already installed'
+    elif ! have npx; then
+        warn 'npx not found (it comes with node); skills not installed.'
+        notes+=("Skills: install node, then run: $rpi_cmd")
+    elif retry npx -y skills add "$rpi_repo" -g -a claude-code -s '*' -y; then
+        ok 'rpi skills'
+    else
+        warn 'The rpi skills could not be installed.'
+        notes+=("Skills: try again with: $rpi_cmd")
     fi
 
     # ------------------------------------------------------------ 6. Docker Engine

@@ -21,7 +21,7 @@
         CONFIG_SKIP='yazi herdr'
                           don't install these programs: a winget ID or one of
                           its parts (yazi, ripgrep, GitHub.cli, DockerDesktop),
-                          or agent-browser, claude, herdr
+                          or agent-browser, claude, herdr, rpi (Claude skills)
 #>
 
 function Install-Config {
@@ -385,7 +385,7 @@ function Install-Config {
 
     # ---------------------------------------------------------------- 6. Claude Code + herdr
 
-    Write-Step 'Claude Code and herdr'
+    Write-Step 'Claude Code, skills and herdr'
     if (Test-Skipped 'claude') { Write-Skip 'Claude Code (CONFIG_SKIP)' }
     elseif (Test-Command 'claude') { Write-Skip 'Claude Code (already installed)' }
     else { Invoke-RemoteInstaller 'Claude Code' 'https://claude.ai/install.ps1'; Update-SessionPath }
@@ -398,6 +398,33 @@ function Install-Config {
         Write-Skip 'herdr (already installed)'
     } else {
         Invoke-RemoteInstaller 'herdr' 'https://releases.herdr.dev/app/install.ps1'
+    }
+
+    # Claude Code skills (research, plan, implement), with the skills CLI (npx).
+    $rpiRepo = 'maibornwolff/acf-research-plan-implement-skills'
+    $rpiCmd  = "npx skills add $rpiRepo -g -a claude-code -s '*' -y"
+    $rpiMissing = @('rpi-research', 'rpi-plan', 'rpi-implement') |
+        Where-Object { -not (Test-Path (Join-Path $env:USERPROFILE ".claude\skills\$_")) }
+    if ((Test-Skipped 'claude') -or (Test-Skipped 'rpi')) {
+        Write-Skip 'rpi skills (CONFIG_SKIP)'
+    } elseif (-not $rpiMissing) {
+        Write-Skip 'rpi skills (already installed)'
+    } elseif (-not (Test-Command 'npx')) {
+        Write-Warn 'npx not found (it comes with Node.js); rpi skills not installed.'
+        $Notes.Add("rpi skills: install Node.js, then run: $rpiCmd")
+    } else {
+        $code = 1
+        for ($i = 1; $i -le $Attempts -and $code -ne 0; $i++) {
+            Write-Host '    ...   installing rpi skills'
+            & npx -y skills add $rpiRepo -g -a claude-code -s '*' -y
+            $code = $LASTEXITCODE
+            if ($code -ne 0 -and $i -lt $Attempts) { Wait-Network | Out-Null }
+        }
+        if ($code -eq 0) { Write-Ok 'rpi skills' }
+        else {
+            Write-Warn "rpi skills could not be installed (exit code $code)."
+            $Notes.Add("rpi skills: try again with: $rpiCmd")
+        }
     }
 
     # ---------------------------------------------------------------- 7. Nerd Font

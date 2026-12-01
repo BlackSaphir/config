@@ -1,7 +1,8 @@
 # config
 
 Terminal and CLI setup for macOS, Ubuntu and Windows. To leave out programs
-you don't want, see [Leaving out programs](#leaving-out-programs).
+you don't want, see [Leaving out programs](#leaving-out-programs). To update
+everything later, see [How to update](#how-to-update).
 
 ## macOS
 
@@ -17,6 +18,16 @@ This also installs **iTerm2**, **Bitwarden** and **Hack Nerd Font**, which provi
 
 If iTerm2 "already exists", see
 [TROUBLESHOOTING.md](TROUBLESHOOTING.md#brew-bundle-iterm2-already-exists).
+
+### Claude Code skills
+
+The [rpi skills](https://github.com/maibornwolff/acf-research-plan-implement-skills)
+(`rpi-research`, `rpi-plan`, `rpi-implement`) add a research → plan → implement
+workflow to Claude Code. Install them for your user:
+
+```sh
+npx skills add maibornwolff/acf-research-plan-implement-skills -g -a claude-code -s '*' -y
+```
 
 ### iTerm2 profile
 
@@ -131,6 +142,8 @@ curl -fsSL https://raw.githubusercontent.com/BlackSaphir/config/main/install.sh 
 - installs Claude Code, Tailscale and, if you want it, Docker Engine with their
   official installers
 - installs the Bitwarden desktop app with `snap`
+- installs the Claude Code rpi skills (`rpi-research`, `rpi-plan`,
+  `rpi-implement`) with `npx skills`
 - installs Hack Nerd Font to `~/.local/share/fonts`
 - sets the font in Ptyxis or GNOME Terminal
 - symlinks the Starship and yazi configs
@@ -150,6 +163,7 @@ git clone https://github.com/BlackSaphir/config.git ~/config
 cd ~/config
 brew bundle --file=Brewfile
 curl -fsSL https://claude.ai/install.sh | bash        # Claude Code
+npx skills add maibornwolff/acf-research-plan-implement-skills -g -a claude-code -s '*' -y   # Claude Code skills
 curl -fsSL https://tailscale.com/install.sh | sh      # Tailscale
 sudo snap install bitwarden                           # Bitwarden
 ```
@@ -256,6 +270,7 @@ In a new terminal:
 ```powershell
 npm install -g agent-browser
 irm https://claude.ai/install.ps1 | iex                # Claude Code
+npx skills add maibornwolff/acf-research-plan-implement-skills -g -a claude-code -s '*' -y   # Claude Code skills
 irm https://releases.herdr.dev/app/install.ps1 | iex   # herdr (x86_64 only)
 ```
 
@@ -346,6 +361,47 @@ Reload with `. $PROFILE`. To check every tool, see
 | mole | none |
 | zsh-autosuggestions / zsh-syntax-highlighting | PSReadLine (step 5), or zsh inside WSL |
 
+## How to update
+
+Claude Code updates itself on every OS. If you installed tools with mise, update
+them with `mise upgrade`.
+
+### macOS
+
+```sh
+brew update && brew upgrade --greedy     # everything from the Brewfile
+npx skills update -g                     # Claude Code skills
+```
+
+Plain `brew upgrade` skips apps that update themselves (iTerm2, Bitwarden, …);
+`--greedy` includes them.
+
+### Ubuntu
+
+```sh
+brew update && brew upgrade              # everything from the Brewfile
+sudo apt update && sudo apt upgrade      # system packages, Docker Engine, Tailscale
+sudo snap refresh                        # Bitwarden
+npx skills update -g                     # Claude Code skills
+```
+
+Docker Engine and Tailscale come from their own apt sources, so `apt upgrade`
+updates them. Snap also updates Bitwarden by itself in the background.
+
+### Windows
+
+```powershell
+winget upgrade --all                     # everything installed with winget
+npm update -g agent-browser              # agent-browser
+Update-Module PSFzf, Terminal-Icons      # PowerShell modules
+npx skills update -g                     # Claude Code skills
+```
+
+`winget upgrade --all` updates every program winget knows on the PC, not only
+the ones from this setup. Run `winget upgrade` first to see the list. herdr has
+no package manager: run its install script again to update it. If you use Scoop,
+also run `scoop update *`.
+
 ## Leaving out programs
 
 Each OS takes a list of programs to skip. Names are separated by spaces.
@@ -372,7 +428,7 @@ curl -fsSL https://raw.githubusercontent.com/BlackSaphir/config/main/install.sh 
 ```
 
 Names: the formulae in the `Brewfile` (for example `ripgrep`, not `rg`), plus
-`bitwarden`, `claude`, `docker` and `tailscale`. The `~/.zshrc` block only sets up what is
+`bitwarden`, `claude`, `docker`, `rpi` (the Claude Code skills) and `tailscale`. The `~/.zshrc` block only sets up what is
 installed. For the manual install, use `HOMEBREW_BUNDLE_BREW_SKIP` as on macOS.
 
 ### Windows
@@ -385,7 +441,7 @@ irm https://raw.githubusercontent.com/BlackSaphir/config/main/install.ps1 | iex
 ```
 
 Names: a winget ID (`GitHub.cli`) or one part of it (`yazi`, `ripgrep`,
-`Tailscale`, `DockerDesktop`, `Bitwarden`, `Flow-Launcher`), plus `agent-browser`, `claude` and `herdr`. Case
+`Tailscale`, `DockerDesktop`, `Bitwarden`, `Flow-Launcher`), plus `agent-browser`, `claude`, `herdr` and `rpi` (the Claude Code skills). Case
 doesn't matter. The PowerShell profile only sets up what is installed. The
 variable lasts until you close the window, or remove it with
 `Remove-Item Env:CONFIG_SKIP`.
