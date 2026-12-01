@@ -321,7 +321,6 @@ function Install-Config {
         'JesseDuffield.lazygit',
         'Amazon.AWSCLI',
         'Bitwarden.Bitwarden',
-        'okibcn.nano',
         'k3d.k3d',
         'Kubernetes.kubectl',
         'Flow-Launcher.Flow-Launcher'
@@ -631,6 +630,11 @@ if (Test-Cmd bat) {
     Remove-Item Alias:cat -Force -ErrorAction SilentlyContinue
     function cat { bat -pp @args }
 }
+
+# nano from Git for Windows (the winget packages are outdated or don't install)
+if (Test-Path "$env:ProgramFiles\Git\usr\bin\nano.exe") {
+    function nano { & "$env:ProgramFiles\Git\usr\bin\nano.exe" @args }
+}
 # <<< BlackSaphir/config <<<
 '@
         try {
@@ -671,7 +675,7 @@ if (Test-Cmd bat) {
         'starship' = 'Starship.Starship'; 'tailscale' = 'Tailscale.Tailscale'; 'eza' = 'eza-community.eza'
         'lsd' = 'lsd-rs.lsd'; 'bat' = 'sharkdp.bat'; 'fzf' = 'junegunn.fzf'; 'mise' = 'jdx.mise'
         'zoxide' = 'ajeetdsouza.zoxide'; 'yazi' = 'sxyazi.yazi'; 'fd' = 'sharkdp.fd'
-        'rg' = 'BurntSushi.ripgrep.MSVC'; 'lazygit' = 'JesseDuffield.lazygit'; 'aws' = 'Amazon.AWSCLI'; 'nano' = 'okibcn.nano'
+        'rg' = 'BurntSushi.ripgrep.MSVC'; 'lazygit' = 'JesseDuffield.lazygit'; 'aws' = 'Amazon.AWSCLI'
         'k3d' = 'k3d.k3d'; 'kubectl' = 'Kubernetes.kubectl'
         'agent-browser' = 'agent-browser'; 'claude' = 'claude'
     }
@@ -682,6 +686,11 @@ if (Test-Cmd bat) {
     }
     if ($arch -eq 'X64' -and -not (Test-Skipped 'herdr')) {
         if (Test-Herdr) { Write-Ok 'herdr' } else { Write-Fail 'herdr not found (no hc command or Start menu shortcut)' }
+    }
+    # nano comes with Git for Windows; the profile adds the `nano` command.
+    if (-not (Test-Skipped 'Git.Git')) {
+        if (Test-Path (Join-Path $env:ProgramFiles 'Git\usr\bin\nano.exe')) { Write-Ok 'nano (Git for Windows)' }
+        else { Write-Fail 'nano.exe not found in Git for Windows' }
     }
 
     # ---------------------------------------------------------------- summary

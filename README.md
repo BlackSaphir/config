@@ -243,13 +243,13 @@ Without this, zip-based tools fail on some PCs
 
 ```powershell
 winget install Git.Git GitHub.cli OpenJS.NodeJS.LTS Gitleaks.Gitleaks Starship.Starship Tailscale.Tailscale Docker.DockerDesktop Amazon.AWSCLI Bitwarden.Bitwarden Flow-Launcher.Flow-Launcher
-winget install eza-community.eza lsd-rs.lsd sharkdp.bat junegunn.fzf jdx.mise ajeetdsouza.zoxide sxyazi.yazi sharkdp.fd BurntSushi.ripgrep.MSVC JesseDuffield.lazygit okibcn.nano k3d.k3d Kubernetes.kubectl
+winget install eza-community.eza lsd-rs.lsd sharkdp.bat junegunn.fzf jdx.mise ajeetdsouza.zoxide sxyazi.yazi sharkdp.fd BurntSushi.ripgrep.MSVC JesseDuffield.lazygit k3d.k3d Kubernetes.kubectl
 
 [Environment]::SetEnvironmentVariable("YAZI_FILE_ONE", "C:\Program Files\Git\usr\bin\file.exe", "User")
 ```
 
 Docker Desktop provides docker, buildx and compose (replaces colima). Git for
-Windows includes git-lfs and the `file.exe` yazi needs.
+Windows includes git-lfs, the `file.exe` yazi needs and `nano`.
 
 In a new terminal:
 
@@ -330,6 +330,9 @@ function lsa { lsd -a @args }
 function lla { lsd -la @args }
 function lt  { lsd --tree @args }
 function cat { bat -pp @args }
+
+# nano from Git for Windows
+function nano { & "$env:ProgramFiles\Git\usr\bin\nano.exe" @args }
 ```
 
 Reload with `. $PROFILE`. To check every tool, see

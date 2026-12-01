@@ -153,7 +153,7 @@ Found on Windows 10 Pro 22H2 (build 19045) with winget 1.30.
 | PowerShell 7 | everything, the profile | `winget install Microsoft.PowerShell` |
 | `RemoteSigned` execution policy | Scoop, herdr, Claude Code, the profile | `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser` |
 | winget extracting zips with `tar` | every tool winget ships as a `.zip` | [see below](#zip-packages-fail-with-failed-to-extract-archive) |
-| Git for Windows | `git`, and the `file.exe` that yazi uses | `winget install Git.Git` |
+| Git for Windows | `git`, `nano`, and the `file.exe` that yazi uses | `winget install Git.Git` |
 | Node.js LTS (provides `npm`) | agent-browser | `winget install OpenJS.NodeJS.LTS` |
 | Visual C++ Redistributable 2015+ (x64) | fd, ripgrep and other Rust tools | installed by winget as a dependency; otherwise `winget install Microsoft.VCRedist.2015+.x64` |
 | An x86_64 (Intel/AMD) PC | herdr (no ARM build) | — |
@@ -162,7 +162,7 @@ Close and reopen the terminal after installing anything, so the new `PATH` loads
 
 ### zip packages fail with "Failed to extract archive"
 
-**Affected:** eza, lsd, bat, fzf, mise, zoxide, yazi, fd, ripgrep, lazygit, nano: every package
+**Affected:** eza, lsd, bat, fzf, mise, zoxide, yazi, fd, ripgrep, lazygit: every package
 winget ships as a `.zip`. Packages with an MSI/EXE installer (Git, Starship,
 Tailscale, Docker Desktop) install fine.
 
@@ -202,7 +202,7 @@ If this throws `E_FAIL`, winget's default extraction fails too.
 Then install the packages again:
 
 ```powershell
-winget install eza-community.eza lsd-rs.lsd sharkdp.bat junegunn.fzf jdx.mise ajeetdsouza.zoxide sxyazi.yazi sharkdp.fd BurntSushi.ripgrep.MSVC JesseDuffield.lazygit okibcn.nano
+winget install eza-community.eza lsd-rs.lsd sharkdp.bat junegunn.fzf jdx.mise ajeetdsouza.zoxide sxyazi.yazi sharkdp.fd BurntSushi.ripgrep.MSVC JesseDuffield.lazygit
 ```
 
 A missing registry key, `HKCR\CompressedFolder\CLSID`, is often part of the
