@@ -19,7 +19,7 @@
 #     CONFIG_CLAUDE=0   skip Claude Code (for machines where it isn't allowed)
 #     CONFIG_SKIP="yazi herdr"
 #                       don't install these programs: names from the Brewfile,
-#                       plus bitwarden, claude, docker, rpi (the Claude skills) and tailscale
+#                       plus bitwarden, obsidian, claude, docker, rpi (the Claude skills) and tailscale
 #     CONFIG_DIR=...    where to clone the repo (default: ~/config)
 
 # Everything is inside main(), so a partly downloaded script never runs.
@@ -517,6 +517,20 @@ EOF
         ok 'Bitwarden'
     else
         fail 'Bitwarden (snap install)'
+    fi
+
+    # Obsidian's own snap; it needs classic confinement (access to your files).
+    step 'Obsidian (desktop app, snap)'
+    if skipped obsidian; then
+        skip 'not selected (CONFIG_SKIP)'
+    elif ! have snap; then
+        warn 'snap is not available; install Obsidian from https://obsidian.md/download by hand.'
+    elif snap list obsidian >/dev/null 2>&1; then
+        skip 'already installed'
+    elif retry sudo snap install obsidian --classic; then
+        ok 'Obsidian'
+    else
+        fail 'Obsidian (snap install)'
     fi
 
     # ------------------------------------------------------------ 12. Tailscale (last)

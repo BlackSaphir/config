@@ -151,7 +151,7 @@ Found on Windows 10 Pro 22H2 (build 19045) with winget 1.30.
 | Prerequisite | Needed for | Install |
 |---|---|---|
 | PowerShell 7 | everything, the profile | `winget install Microsoft.PowerShell` |
-| `RemoteSigned` execution policy | Scoop, herdr, Claude Code, the profile | `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser` |
+| `RemoteSigned` execution policy | Scoop, herdr, Mole, Claude Code, the profile | `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser` |
 | winget extracting zips with `tar` | every tool winget ships as a `.zip` | [see below](#zip-packages-fail-with-failed-to-extract-archive) |
 | Git for Windows | `git`, `nano`, and the `file.exe` that yazi uses | `winget install Git.Git` |
 | Node.js LTS (provides `npm`) | agent-browser | `winget install OpenJS.NodeJS.LTS` |
@@ -240,7 +240,7 @@ installed, run `agent-browser install` once.
 
 ### Install scripts fail
 
-Scoop, herdr and Claude Code install with `irm <url> | iex`, which downloads a
+Scoop, herdr, Mole and Claude Code install with `irm <url> | iex`, which downloads a
 script and runs it immediately. They need:
 
 - PowerShell 7
@@ -290,7 +290,7 @@ In a new terminal:
 eza --version; lsd --version; bat --version; fzf --version; mise --version
 zoxide --version; yazi --version; fd --version; rg --version; starship --version
 gitleaks version; agent-browser --version; gh --version; git --version
-lazygit --version; aws --version; nano --version; go version; kind version; kubectl version --client
+lazygit --version; aws --version; nano --version; go version; kind version; kubectl version --client; mole --version
 $env:YAZI_FILE_ONE          # should be C:\Program Files\Git\usr\bin\file.exe
 Get-Module -ListAvailable PSFzf, Terminal-Icons
 ```

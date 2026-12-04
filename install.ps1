@@ -21,7 +21,7 @@
         CONFIG_SKIP='yazi herdr'
                           don't install these programs: a winget ID or one of
                           its parts (yazi, ripgrep, GitHub.cli, DockerDesktop),
-                          or agent-browser, claude, herdr, rpi (Claude skills)
+                          or agent-browser, claude, herdr, mole, rpi (Claude skills)
 #>
 
 function Install-Config {
@@ -326,7 +326,8 @@ function Install-Config {
         'Kubernetes.kubectl',
         'Flow-Launcher.Flow-Launcher',
         'VideoLAN.VLC',
-        '7zip.7zip'
+        '7zip.7zip',
+        'Obsidian.Obsidian'
     )
     foreach ($p in $packages) {
         # Go comes before kind. A Go that is already installed (not with winget) is used as is.
@@ -390,9 +391,9 @@ function Install-Config {
         }
     }
 
-    # ---------------------------------------------------------------- 6. Claude Code + herdr
+    # ---------------------------------------------------------------- 6. Claude Code, herdr, Mole
 
-    Write-Step 'Claude Code, skills and herdr'
+    Write-Step 'Claude Code, skills, herdr and Mole'
     if (Test-Skipped 'claude') { Write-Skip 'Claude Code (CONFIG_SKIP)' }
     elseif (Test-Command 'claude') { Write-Skip 'Claude Code (already installed)' }
     else { Invoke-RemoteInstaller 'Claude Code' 'https://claude.ai/install.ps1'; Update-SessionPath }
@@ -406,6 +407,14 @@ function Install-Config {
     } else {
         Invoke-RemoteInstaller 'herdr' 'https://releases.herdr.dev/app/install.ps1'
     }
+
+    # Mole: its installer clones the `windows` branch with git to
+    # %LOCALAPPDATA%\Programs\mole-cli and adds `mole` and `mo` to the user PATH.
+    Update-SessionPath
+    if (Test-Skipped 'mole') { Write-Skip 'Mole (CONFIG_SKIP)' }
+    elseif (Test-Command 'mole') { Write-Skip 'Mole (already installed)' }
+    elseif (-not (Test-Command 'git')) { Write-Fail 'Mole: git not found (needed by its installer)' }
+    else { Invoke-RemoteInstaller 'Mole' 'https://raw.githubusercontent.com/tw93/Mole/windows/quick-install.ps1'; Update-SessionPath }
 
     # Claude Code skills (research, plan, implement), with the skills CLI (npx).
     $rpiRepo = 'maibornwolff/acf-research-plan-implement-skills'
@@ -711,7 +720,7 @@ if (Test-Path "$env:ProgramFiles\Git\usr\bin\nano.exe") {
         'zoxide' = 'ajeetdsouza.zoxide'; 'yazi' = 'sxyazi.yazi'; 'fd' = 'sharkdp.fd'
         'rg' = 'BurntSushi.ripgrep.MSVC'; 'lazygit' = 'JesseDuffield.lazygit'; 'aws' = 'Amazon.AWSCLI'
         'go' = 'GoLang.Go'; 'kind' = 'Kubernetes.kind'; 'kubectl' = 'Kubernetes.kubectl'
-        'agent-browser' = 'agent-browser'; 'claude' = 'claude'
+        'agent-browser' = 'agent-browser'; 'claude' = 'claude'; 'mole' = 'mole'
     }
     foreach ($t in $tools.Keys) {
         if (Test-Skipped $tools[$t]) { Write-Skip "$t (CONFIG_SKIP)" }
