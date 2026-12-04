@@ -256,8 +256,8 @@ Without this, zip-based tools fail on some PCs
 #### 3. Install the tools
 
 ```powershell
-winget install Git.Git GitHub.cli OpenJS.NodeJS.LTS Gitleaks.Gitleaks Starship.Starship Tailscale.Tailscale Docker.DockerDesktop Amazon.AWSCLI Bitwarden.Bitwarden Flow-Launcher.Flow-Launcher
-winget install eza-community.eza lsd-rs.lsd sharkdp.bat junegunn.fzf jdx.mise ajeetdsouza.zoxide sxyazi.yazi sharkdp.fd BurntSushi.ripgrep.MSVC JesseDuffield.lazygit k3d.k3d Kubernetes.kubectl
+winget install Git.Git GitHub.cli OpenJS.NodeJS.LTS Gitleaks.Gitleaks Starship.Starship Tailscale.Tailscale Docker.DockerDesktop Amazon.AWSCLI Bitwarden.Bitwarden Flow-Launcher.Flow-Launcher VideoLAN.VLC 7zip.7zip
+winget install eza-community.eza lsd-rs.lsd sharkdp.bat junegunn.fzf jdx.mise ajeetdsouza.zoxide sxyazi.yazi sharkdp.fd BurntSushi.ripgrep.MSVC JesseDuffield.lazygit GoLang.Go Kubernetes.kind Kubernetes.kubectl
 
 [Environment]::SetEnvironmentVariable("YAZI_FILE_ONE", "C:\Program Files\Git\usr\bin\file.exe", "User")
 ```
@@ -441,7 +441,7 @@ irm https://raw.githubusercontent.com/BlackSaphir/config/main/install.ps1 | iex
 ```
 
 Names: a winget ID (`GitHub.cli`) or one part of it (`yazi`, `ripgrep`,
-`Tailscale`, `DockerDesktop`, `Bitwarden`, `Flow-Launcher`), plus `agent-browser`, `claude`, `herdr` and `rpi` (the Claude Code skills). Case
+`Tailscale`, `DockerDesktop`, `Bitwarden`, `Flow-Launcher`, `VLC`, `7zip`), plus `agent-browser`, `claude`, `herdr` and `rpi` (the Claude Code skills). Case
 doesn't matter. The PowerShell profile only sets up what is installed. The
 variable lasts until you close the window, or remove it with
 `Remove-Item Env:CONFIG_SKIP`.

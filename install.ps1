@@ -321,11 +321,18 @@ function Install-Config {
         'JesseDuffield.lazygit',
         'Amazon.AWSCLI',
         'Bitwarden.Bitwarden',
-        'k3d.k3d',
+        'GoLang.Go',
+        'Kubernetes.kind',
         'Kubernetes.kubectl',
-        'Flow-Launcher.Flow-Launcher'
+        'Flow-Launcher.Flow-Launcher',
+        'VideoLAN.VLC',
+        '7zip.7zip'
     )
-    foreach ($p in $packages) { Install-WingetPackage $p }
+    foreach ($p in $packages) {
+        # Go comes before kind. A Go that is already installed (not with winget) is used as is.
+        if ($p -eq 'GoLang.Go' -and -not (Test-Skipped $p) -and (Test-Command 'go')) { Write-Skip 'GoLang.Go (go is already installed)'; continue }
+        Install-WingetPackage $p
+    }
 
     $docker = $env:CONFIG_DOCKER
     if (Test-Skipped 'Docker.DockerDesktop') { $docker = '0' }
@@ -703,7 +710,7 @@ if (Test-Path "$env:ProgramFiles\Git\usr\bin\nano.exe") {
         'lsd' = 'lsd-rs.lsd'; 'bat' = 'sharkdp.bat'; 'fzf' = 'junegunn.fzf'; 'mise' = 'jdx.mise'
         'zoxide' = 'ajeetdsouza.zoxide'; 'yazi' = 'sxyazi.yazi'; 'fd' = 'sharkdp.fd'
         'rg' = 'BurntSushi.ripgrep.MSVC'; 'lazygit' = 'JesseDuffield.lazygit'; 'aws' = 'Amazon.AWSCLI'
-        'k3d' = 'k3d.k3d'; 'kubectl' = 'Kubernetes.kubectl'
+        'go' = 'GoLang.Go'; 'kind' = 'Kubernetes.kind'; 'kubectl' = 'Kubernetes.kubectl'
         'agent-browser' = 'agent-browser'; 'claude' = 'claude'
     }
     foreach ($t in $tools.Keys) {

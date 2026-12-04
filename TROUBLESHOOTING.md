@@ -290,7 +290,7 @@ In a new terminal:
 eza --version; lsd --version; bat --version; fzf --version; mise --version
 zoxide --version; yazi --version; fd --version; rg --version; starship --version
 gitleaks version; agent-browser --version; gh --version; git --version
-lazygit --version; aws --version; nano --version; k3d version; kubectl version --client
+lazygit --version; aws --version; nano --version; go version; kind version; kubectl version --client
 $env:YAZI_FILE_ONE          # should be C:\Program Files\Git\usr\bin\file.exe
 Get-Module -ListAvailable PSFzf, Terminal-Icons
 ```

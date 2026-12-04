@@ -245,6 +245,12 @@ main() {
     # ------------------------------------------------------------ 4. brew bundle
 
     step 'Tools from the Brewfile (brew bundle)'
+    # Go comes before kind in the Brewfile. A Go that is already installed
+    # outside Homebrew is used instead of installing a second copy.
+    if have go && [[ "$(command -v go)" != "${HOMEBREW_PREFIX:-/home/linuxbrew/.linuxbrew}/"* ]]; then
+        skip "Go already installed ($(command -v go)); not installing it with Homebrew"
+        export HOMEBREW_BUNDLE_BREW_SKIP="${HOMEBREW_BUNDLE_BREW_SKIP:+$HOMEBREW_BUNDLE_BREW_SKIP }go"
+    fi
     if ! have brew; then
         fail 'skipped: Homebrew is missing'
     elif brew bundle check --file="$repo/Brewfile" >/dev/null 2>&1; then
@@ -533,7 +539,7 @@ EOF
     step 'Check'
     load_brew >/dev/null 2>&1
     export PATH="$HOME/.local/bin:$PATH"
-    local tools=(zsh git gh git-lfs gitleaks starship eza lsd bat fd rg mise zoxide yazi lazygit htop k3d kubectl aws agent-browser herdr tailscale) t
+    local tools=(zsh git gh git-lfs gitleaks starship eza lsd bat fd rg mise zoxide yazi lazygit htop go kind kubectl aws agent-browser herdr tailscale) t
     [ "$docker" = 1 ] && tools+=(docker)
     for t in "${tools[@]}"; do
         # Command name -> Brewfile name, where they differ.
