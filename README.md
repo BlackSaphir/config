@@ -29,6 +29,19 @@ workflow to Claude Code. Install them for your user:
 npx skills add maibornwolff/acf-research-plan-implement-skills -g -a claude-code -s '*' -y
 ```
 
+### macOS settings
+
+[`macos/defaults.sh`](macos/defaults.sh) changes the screenshot shortcuts:
+**⌘⇧4** copies the selected area to the clipboard instead of saving a file to
+the desktop. Run it from the `config` folder; it's safe to run again:
+
+```sh
+bash macos/defaults.sh
+```
+
+Check the result in System Settings → Keyboard → Keyboard Shortcuts →
+**Screenshots**. If the shortcut doesn't change right away, log out and back in.
+
 ### iTerm2 profile
 
 `iterm2/profile.json` is an iTerm2
