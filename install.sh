@@ -19,7 +19,7 @@
 #     CONFIG_CLAUDE=0   skip Claude Code (for machines where it isn't allowed)
 #     CONFIG_SKIP="yazi herdr"
 #                       don't install these programs: names from the Brewfile,
-#                       plus bitwarden, obsidian, claude, docker, rpi (the Claude skills) and tailscale
+#                       plus bitwarden, obsidian, firefox, claude, docker, rpi (the Claude skills) and tailscale
 #     CONFIG_DIR=...    where to clone the repo (default: ~/config)
 
 # Everything is inside main(), so a partly downloaded script never runs.
@@ -531,6 +531,20 @@ EOF
         ok 'Obsidian'
     else
         fail 'Obsidian (snap install)'
+    fi
+
+    # Ubuntu ships Firefox as a snap; this only installs it if it's missing.
+    step 'Firefox (snap)'
+    if skipped firefox; then
+        skip 'not selected (CONFIG_SKIP)'
+    elif have firefox || { have snap && snap list firefox >/dev/null 2>&1; }; then
+        skip 'already installed'
+    elif ! have snap; then
+        warn 'snap is not available; install Firefox with: sudo apt install firefox'
+    elif retry sudo snap install firefox; then
+        ok 'Firefox'
+    else
+        fail 'Firefox (snap install)'
     fi
 
     # ------------------------------------------------------------ 12. Tailscale (last)

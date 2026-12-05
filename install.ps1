@@ -327,7 +327,8 @@ function Install-Config {
         'Flow-Launcher.Flow-Launcher',
         'VideoLAN.VLC',
         '7zip.7zip',
-        'Obsidian.Obsidian'
+        'Obsidian.Obsidian',
+        'Mozilla.Firefox'
     )
     foreach ($p in $packages) {
         # Go comes before kind. A Go that is already installed (not with winget) is used as is.

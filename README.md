@@ -14,7 +14,7 @@ cd config
 brew bundle --file=Brewfile
 ```
 
-This also installs **iTerm2**, **Bitwarden**, **Obsidian** and **Hack Nerd Font**, which provides the icons used by `lsd`.
+This also installs **iTerm2**, **Bitwarden**, **Obsidian**, **Firefox** and **Hack Nerd Font**, which provides the icons used by `lsd`.
 
 If iTerm2 "already exists", see
 [TROUBLESHOOTING.md](TROUBLESHOOTING.md#brew-bundle-iterm2-already-exists).
@@ -141,7 +141,8 @@ curl -fsSL https://raw.githubusercontent.com/BlackSaphir/config/main/install.sh 
 - installs Homebrew and everything in the `Brewfile`
 - installs Claude Code, Tailscale and, if you want it, Docker Engine with their
   official installers
-- installs the Bitwarden and Obsidian desktop apps with `snap`
+- installs the Bitwarden and Obsidian desktop apps with `snap`, and Firefox if
+  it's missing
 - installs the Claude Code rpi skills (`rpi-research`, `rpi-plan`,
   `rpi-implement`) with `npx skills`
 - installs Hack Nerd Font to `~/.local/share/fonts`
@@ -167,6 +168,7 @@ npx skills add maibornwolff/acf-research-plan-implement-skills -g -a claude-code
 curl -fsSL https://tailscale.com/install.sh | sh      # Tailscale
 sudo snap install bitwarden                           # Bitwarden
 sudo snap install obsidian --classic                  # Obsidian
+sudo snap install firefox                             # Firefox (if missing)
 ```
 
 The `Brewfile` skips the macOS-only entries (casks, colima, mole) on Linux. For
@@ -257,7 +259,7 @@ Without this, zip-based tools fail on some PCs
 #### 3. Install the tools
 
 ```powershell
-winget install Git.Git GitHub.cli OpenJS.NodeJS.LTS Gitleaks.Gitleaks Starship.Starship Tailscale.Tailscale Docker.DockerDesktop Amazon.AWSCLI Bitwarden.Bitwarden Flow-Launcher.Flow-Launcher VideoLAN.VLC 7zip.7zip Obsidian.Obsidian
+winget install Git.Git GitHub.cli OpenJS.NodeJS.LTS Gitleaks.Gitleaks Starship.Starship Tailscale.Tailscale Docker.DockerDesktop Amazon.AWSCLI Bitwarden.Bitwarden Flow-Launcher.Flow-Launcher VideoLAN.VLC 7zip.7zip Obsidian.Obsidian Mozilla.Firefox
 winget install eza-community.eza lsd-rs.lsd sharkdp.bat junegunn.fzf jdx.mise ajeetdsouza.zoxide sxyazi.yazi sharkdp.fd BurntSushi.ripgrep.MSVC JesseDuffield.lazygit GoLang.Go Kubernetes.kind Kubernetes.kubectl
 
 [Environment]::SetEnvironmentVariable("YAZI_FILE_ONE", "C:\Program Files\Git\usr\bin\file.exe", "User")
@@ -382,12 +384,12 @@ Plain `brew upgrade` skips apps that update themselves (iTerm2, Bitwarden, …);
 ```sh
 brew update && brew upgrade              # everything from the Brewfile
 sudo apt update && sudo apt upgrade      # system packages, Docker Engine, Tailscale
-sudo snap refresh                        # Bitwarden, Obsidian
+sudo snap refresh                        # Bitwarden, Obsidian, Firefox
 npx skills update -g                     # Claude Code skills
 ```
 
 Docker Engine and Tailscale come from their own apt sources, so `apt upgrade`
-updates them. Snap also updates Bitwarden and Obsidian by itself in the background.
+updates them. Snap also updates Bitwarden, Obsidian and Firefox by itself in the background.
 
 ### Windows
 
@@ -429,7 +431,7 @@ curl -fsSL https://raw.githubusercontent.com/BlackSaphir/config/main/install.sh 
 ```
 
 Names: the formulae in the `Brewfile` (for example `ripgrep`, not `rg`), plus
-`bitwarden`, `obsidian`, `claude`, `docker`, `rpi` (the Claude Code skills) and `tailscale`. The `~/.zshrc` block only sets up what is
+`bitwarden`, `obsidian`, `firefox`, `claude`, `docker`, `rpi` (the Claude Code skills) and `tailscale`. The `~/.zshrc` block only sets up what is
 installed. For the manual install, use `HOMEBREW_BUNDLE_BREW_SKIP` as on macOS.
 
 ### Windows
@@ -442,7 +444,7 @@ irm https://raw.githubusercontent.com/BlackSaphir/config/main/install.ps1 | iex
 ```
 
 Names: a winget ID (`GitHub.cli`) or one part of it (`yazi`, `ripgrep`,
-`Tailscale`, `DockerDesktop`, `Bitwarden`, `Flow-Launcher`, `VLC`, `7zip`, `Obsidian`), plus `agent-browser`, `claude`, `herdr`, `mole` and `rpi` (the Claude Code skills). Case
+`Tailscale`, `DockerDesktop`, `Bitwarden`, `Flow-Launcher`, `VLC`, `7zip`, `Obsidian`, `Firefox`), plus `agent-browser`, `claude`, `herdr`, `mole` and `rpi` (the Claude Code skills). Case
 doesn't matter. The PowerShell profile only sets up what is installed. The
 variable lasts until you close the window, or remove it with
 `Remove-Item Env:CONFIG_SKIP`.

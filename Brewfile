@@ -27,8 +27,8 @@ brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 
 # macOS only. On Linux, install.sh installs Docker Engine, Tailscale and
-# Claude Code with their official installers, Bitwarden and Obsidian with
-# snap, and the font by hand.
+# Claude Code with their official installers, Bitwarden, Obsidian and
+# Firefox with snap, and the font by hand.
 if OS.mac?
   brew "colima"
   brew "docker"
@@ -39,6 +39,7 @@ if OS.mac?
 
   cask "bitwarden"
   cask "claude-code"
+  cask "firefox"
   cask "font-hack-nerd-font"
   cask "iterm2"
   cask "obsidian"
