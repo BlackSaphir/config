@@ -6,6 +6,8 @@ install steps, see the [README](README.md).
 - [macOS](#macos)
   - [`brew bundle`: iTerm2 "already exists"](#brew-bundle-iterm2-already-exists)
   - [Double-tap Control doesn't open the iTerm2 hotkey window](#double-tap-control-doesnt-open-the-iterm2-hotkey-window)
+  - [iTerm2: "config.json" doesn't exist (dynamic profile error)](#iterm2-configjson-doesnt-exist-dynamic-profile-error)
+  - [Icons show as `?` boxes (iTerm2 uses Menlo)](#icons-show-as--boxes-iterm2-uses-menlo)
 - [Ubuntu](#ubuntu)
   - [`chsh`: "user … does not exist in /etc/passwd"](#chsh-user--does-not-exist-in-etcpasswd)
   - [Starship: "Unknown key" warnings](#starship-unknown-key-warnings)
@@ -64,6 +66,58 @@ this is easy to miss.
 
 Also check that the **config** profile is the default and no other profile has a
 hotkey window: Settings → Profiles → (profile) → Keys → Configure Hotkey Window.
+
+### iTerm2: "config.json" doesn't exist (dynamic profile error)
+
+iTerm2 shows *"Problem with one of your dynamic profiles … config.json could not
+be opened because it does not exist"* (German: *"Fehler bei dynamischen
+Profilen"*).
+
+**Cause:** `~/Library/Application Support/iTerm2/DynamicProfiles/config.json` is
+a link that points to a file that doesn't exist. Usually the `ln` command from
+the README was run outside the `config` folder, so `$PWD` was the wrong folder.
+It also happens when the repo is moved or deleted after linking. Check where the
+link points:
+
+```sh
+ls -l ~/Library/Application\ Support/iTerm2/DynamicProfiles/config.json
+```
+
+**Fix:** create the link again from inside the `config` folder, then click
+**OK** in the dialog. iTerm2 reloads the profile by itself.
+
+```sh
+cd ~/config   # wherever you cloned the repo
+ln -sf "$PWD/iterm2/profile.json" ~/Library/Application\ Support/iTerm2/DynamicProfiles/config.json
+```
+
+### Icons show as `?` boxes (iTerm2 uses Menlo)
+
+The prompt and `lsd` show `?` boxes instead of icons, and in Settings →
+Profiles → config → Text the font is *Menlo*. Searching for "Hack" in the font
+list finds nothing.
+
+**Cause:** macOS hasn't registered Hack Nerd Font, even though the files are in
+`~/Library/Fonts`. iTerm2 can only use registered fonts, so it falls back to
+Menlo, which has no icons. Check it with:
+
+```sh
+system_profiler SPFontsDataType | grep -i "HackNF"   # empty = not registered
+```
+
+**Fix:**
+
+1. If iTerm2 was running when the font was installed, quit it (⌘Q) and start it
+   again. That's often enough.
+2. Otherwise delete the font cache and restart the Mac; macOS rebuilds it at
+   startup:
+   ```sh
+   atsutil databases -removeUser
+   ```
+   On macOS 14 and later, `atsutil server …` only prints *"ATS is not supported
+   starting macOS 14"*; that command isn't needed.
+3. After the restart, the `config` profile uses Hack Nerd Font again. If not,
+   select **Hack Nerd Font** for both **Font** and **Non-ASCII Font**.
 
 ## Ubuntu
 

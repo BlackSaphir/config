@@ -47,12 +47,18 @@ Check the result in System Settings → Keyboard → Keyboard Shortcuts →
 `iterm2/profile.json` is an iTerm2
 [Dynamic Profile](https://iterm2.com/documentation-dynamic-profiles.html) named
 **config**. It sets colours, Hack Nerd Font 12, an 80×40 window and so on.
-Link it into iTerm2's dynamic profiles folder:
+Link it into iTerm2's dynamic profiles folder. Run this **inside the `config`
+folder**: the link points to `$PWD`, the current folder, and the first line
+stops if `iterm2/profile.json` isn't there.
 
 ```sh
-mkdir -p ~/Library/Application\ Support/iTerm2/DynamicProfiles
+test -f iterm2/profile.json || { echo 'Run this inside the config folder'; false; } &&
+mkdir -p ~/Library/Application\ Support/iTerm2/DynamicProfiles &&
 ln -sf "$PWD/iterm2/profile.json" ~/Library/Application\ Support/iTerm2/DynamicProfiles/config.json
 ```
+
+The link points into the repo, so don't move or delete the `config` folder
+afterwards.
 
 iTerm2 loads it immediately. To make it the default, go to Settings → Profiles,
 select **config**, then choose **Other Actions… → Set as Default**.
