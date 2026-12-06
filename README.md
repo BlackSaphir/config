@@ -31,9 +31,14 @@ npx skills add maibornwolff/acf-research-plan-implement-skills -g -a claude-code
 
 ### macOS settings
 
-[`macos/defaults.sh`](macos/defaults.sh) changes the screenshot shortcuts:
-**⌘⇧4** copies the selected area to the clipboard instead of saving a file to
-the desktop. Run it from the `config` folder; it's safe to run again:
+[`macos/defaults.sh`](macos/defaults.sh) changes two things:
+
+- **Screenshots:** **⌘⇧4** copies the selected area to the clipboard instead of
+  saving a file to the desktop.
+- **Dock:** the "suggested and recent apps" section is turned off, so the Dock
+  shows only pinned and running apps.
+
+Run it from the `config` folder; it's safe to run again:
 
 ```sh
 bash macos/defaults.sh
@@ -41,6 +46,8 @@ bash macos/defaults.sh
 
 Check the result in System Settings → Keyboard → Keyboard Shortcuts →
 **Screenshots**. If the shortcut doesn't change right away, log out and back in.
+The Dock setting is under System Settings → Desktop & Dock → **Show suggested
+and recent apps in Dock**.
 
 ### Wallpaper
 
