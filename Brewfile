@@ -35,7 +35,6 @@ if OS.mac?
   brew "docker-buildx"
   brew "docker-compose"
   brew "mole"
-  brew "tailscale"
 
   cask "bitwarden"
   cask "claude-code"
@@ -45,4 +44,5 @@ if OS.mac?
   cask "herdr-app"
   cask "iterm2"
   cask "obsidian"
+  cask "tailscale-app"
 end
