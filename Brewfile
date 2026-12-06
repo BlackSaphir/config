@@ -39,8 +39,10 @@ if OS.mac?
 
   cask "bitwarden"
   cask "claude-code"
+  cask "eurkey-next"
   cask "firefox"
   cask "font-hack-nerd-font"
+  cask "herdr-app"
   cask "iterm2"
   cask "obsidian"
 end

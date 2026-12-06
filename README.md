@@ -42,6 +42,22 @@ bash macos/defaults.sh
 Check the result in System Settings → Keyboard → Keyboard Shortcuts →
 **Screenshots**. If the shortcut doesn't change right away, log out and back in.
 
+### Wallpaper
+
+The "Fuji" dynamic wallpaper (changes with the time of day) comes from
+[dynamicwallpaper.club](https://dynamicwallpaper.club/wallpaper/gpf7f97jk3b).
+Homebrew can't install it, so download it and set it as the desktop picture:
+
+```sh
+mkdir -p ~/Pictures/Wallpapers
+curl -fsSL -o ~/Pictures/Wallpapers/Fuji.heic \
+  https://cdn.dynamicwallpaper.club/wallpapers/gpf7f97jk3b/Fuji.heic
+osascript -e 'tell application "System Events" to tell every desktop to set picture to POSIX file "'"$HOME"'/Pictures/Wallpapers/Fuji.heic"'
+```
+
+If it shows as a still image, pick it in System Settings → Wallpaper under
+**Added Wallpapers** and set it to **Dynamic**.
+
 ### iTerm2 profile
 
 `iterm2/profile.json` is an iTerm2
