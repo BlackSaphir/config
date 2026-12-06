@@ -8,6 +8,9 @@
 #                a file to the desktop; that shortcut is turned off)
 # Check the result in System Settings > Keyboard > Keyboard Shortcuts >
 # Screenshots.
+#
+# Dock:
+#   No "suggested and recent apps" section: only pinned and running apps
 set -euo pipefail
 
 if [ "$(uname -s)" != Darwin ]; then
@@ -29,6 +32,10 @@ CMD_SHIFT=1179648
 hotkey 30 false 52 21 "$CMD_SHIFT"
 # 31: copy picture of selected area to the clipboard: Cmd+Shift+4 ('4' = 52, key code 21)
 hotkey 31 true 52 21 "$CMD_SHIFT"
+
+# Dock: hide the suggested and recent apps section.
+defaults write com.apple.dock show-recents -bool false
+killall Dock 2>/dev/null || true
 
 # Apply without logging out. If this tool is missing, log out and back in.
 activate=/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings
