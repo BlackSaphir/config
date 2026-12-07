@@ -559,7 +559,7 @@
       "Prompt Before Closing 2": false,
       "Right Option Key Sends": 0,
       "Rows": 40,
-      "Screen": -1,
+      "Screen": -2,
       "Scrollback Lines": 1000,
       "Selected Text Color": {
         "Alpha Component": 1.0,
